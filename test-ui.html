@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V.E.R.A - Engine Console</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap');
+
+        :root {
+            --bg-dark: #000000;
+            --glass-bg: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(255, 255, 255, 0.15);
+            --accent: #d4af37;
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(circle at 15% 50%, rgba(212, 175, 55, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(100, 100, 255, 0.08) 0%, transparent 25%);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 50px;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        h1 {
+            font-weight: 600;
+            font-size: 2rem;
+            letter-spacing: -1px;
+            background: linear-gradient(to right, #fff, #aaa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 10px var(--accent);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 30px;
+        }
+
+        /* Panels */
+        .panel {
+            background: rgba(20, 20, 20, 0.4);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 30px;
+            backdrop-filter: blur(40px);
+            box-shadow: 0 20px 50px -10px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .panel:hover {
+            border-color: var(--glass-highlight);
+        }
+
+        .panel-title {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.9;
+        }
+
+        /* Drag & Drop Zone */
+        .drop-zone {
+            border: 2px dashed var(--glass-border);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .drop-zone.drag-over {
+            border-color: var(--accent);
+            background: rgba(212, 175, 55, 0.05);
+            transform: scale(1.02);
+        }
+
+        .drop-zone-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            opacity: 0.5;
+        }
+
+        .drop-zone-text {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .drop-preview {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        /* Inputs */
+        .input-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            padding: 15px;
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 0.9rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: #e5c158;
+            color: #000;
+        }
+
+        /* Preview Area */
+        .preview-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            height: 450px;
+        }
+
+        .preview-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .preview-label {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: rgba(255, 255, 255, 0.4);
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 4px 8px;
+            border-radius: 4px;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Console */
+        .console {
+            margin-top: 30px;
+            background: #0a0a0a;
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .console-header {
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .console-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #333;
+        }
+
+        .console-body {
+            padding: 20px;
+            overflow-y: auto;
+            color: #888;
+            flex: 1;
+        }
+
+        .log-entry {
+            margin-bottom: 6px;
+            padding-left: 10px;
+            border-left: 2px solid transparent;
+        }
+
+        .log-info {
+            border-color: #3b82f6;
+        }
+
+        .log-success {
+            border-color: var(--accent);
+            color: #fff;
+        }
+
+        .log-error {
+            border-color: #ef4444;
+            color: #fca5a5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <div class="brand">
+                <h1>V.E.R.A.</h1>
+                <div class="subtitle">Engine Console</div>
+            </div>
+            <div class="status-badge">
+                <div id="statusDot" class="status-dot"></div>
+                <span id="statusText">System Online</span>
+            </div>
+        </header>
+
+        <div class="grid">
+            <!-- Controls Panel -->
+            <div class="panel">
+                <div class="panel-title">Configuration</div>
+
+                <div class="input-group">
+                    <label>Source Video</label>
+                    <input type="text" id="videoPath" value="/workspace/test_video.mp4"
+                        onchange="loadVideoPreview(this.value)">
+                </div>
+
+                <div class="input-group">
+                    <label>Reference Image (Drag & Drop)</label>
+                    <div class="drop-zone" id="dropZone">
+                        <div class="drop-zone-icon">🖼️</div>
+                        <div class="drop-zone-text">Drag & drop image here<br>or paste URL below</div>
+                        <img id="refImagePreview" class="drop-preview">
+                    </div>
+                    <input type="text" id="refImage" placeholder="https://..."
+                        style="font-size: 0.8rem; padding: 10px;">
+                </div>
+
+                <div class="input-group">
+                    <label>Generation Prompt</label>
+                    <textarea id="prompt" rows="3"
+                        placeholder="Describe the object to insert...">A vintage Rolex watch on the table, photorealistic, cinematic lighting</textarea>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <button class="btn" onclick="generateImage()">
+                        <span>✨</span> Generate Asset
+                    </button>
+                    <button class="btn" onclick="inpaintVideo()">
+                        <span>🧹</span> Inpaint Scene
+                    </button>
+                    <button class="btn btn-primary" onclick="runFullPipeline()">
+                        <span>🚀</span> Execute Pipeline
+                    </button>
+                </div>
+            </div>
+
+            <!-- Preview Panel -->
+            <div class="panel">
+                <div class="panel-title">Visual Output</div>
+
+                <div class="preview-container">
+                    <div class="preview-box" id="videoPreview">
+                        <div class="preview-label">Source / Result</div>
+                        <div style="text-align: center; opacity: 0.3;">
+                            <div style="font-size: 2rem; margin-bottom: 10px;">🎬</div>
+                            <div>No Video Loaded</div>
+                        </div>
+                    </div>
+
+                    <div class="preview-box" id="imagePreview">
+                        <div class="preview-label">Generated Asset</div>
+                        <div style="text-align: center; opacity: 0.3;">
+                            <div style="font-size: 2rem; margin-bottom: 10px;">💠</div>
+                            <div>Awaiting Generation</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="console">
+                    <div class="console-header">
+                        <div class="console-dot" style="background: #ff5f56;"></div>
+                        <div class="console-dot" style="background: #ffbd2e;"></div>
+                        <div class="console-dot" style="background: #27c93f;"></div>
+                    </div>
+                    <div id="consoleOutput" class="console-body">
+                        <div class="log-entry">> V.E.R.A Engine initialized...</div>
+                        <div class="log-entry">> Ready for input.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+        let generatedImageUrl = null;
+        let currentVideoPath = null;
+        let referenceImageData = null;
+
+        // --- Drag & Drop Logic ---
+        const dropZone = document.getElementById('dropZone');
+        const refImageInput = document.getElementById('refImage');
+        const refImagePreview = document.getElementById('refImagePreview');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight(e) {
+            dropZone.classList.add('drag-over');
+        }
+
+        function unhighlight(e) {
+            dropZone.classList.remove('drag-over');
+        }
+
+        dropZone.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            handleFiles(files);
+        }
+
+        function handleFiles(files) {
+            const file = files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onloadend = function () {
+                    referenceImageData = reader.result;
+                    refImagePreview.src = reader.result;
+                    refImagePreview.style.display = 'block';
+                    refImageInput.value = "[Image File Loaded]";
+                    log('Reference image loaded via Drag & Drop', 'success');
+                }
+            } else {
+                log('Invalid file type. Please drop an image.', 'error');
+            }
+        }
+
+        // --- Core Logic ---
+
+        function log(message, type = 'info') {
+            const consoleEl = document.getElementById('consoleOutput');
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${type}`;
+            const time = new Date().toLocaleTimeString();
+            entry.textContent = `[${time}] ${message}`;
+            consoleEl.appendChild(entry);
+            consoleEl.scrollTop = consoleEl.scrollHeight;
+        }
+
+        function setStatus(status, type = 'active') {
+            const text = document.getElementById('statusText');
+            const dot = document.getElementById('statusDot');
+            text.textContent = status;
+
+            if (type === 'processing') {
+                dot.style.animationDuration = '0.5s';
+                dot.style.background = '#f59e0b';
+            } else if (type === 'error') {
+                dot.style.background = '#ef4444';
+                dot.style.animation = 'none';
+            } else {
+                dot.style.background = '#d4af37';
+                dot.style.animation = 'pulse 2s infinite';
+            }
+        }
+
+        function loadVideoPreview(path) {
+            currentVideoPath = path;
+            const container = document.getElementById('videoPreview');
+            container.innerHTML = `
+                <div class="preview-label">Source Video</div>
+                <video src="${path}" controls style="width: 100%; height: 100%; object-fit: contain;"></video>
+            `;
+            log(`Loaded video source: ${path}`);
+        }
+
+        function displayImage(url) {
+            generatedImageUrl = url;
+            const container = document.getElementById('imagePreview');
+            container.innerHTML = `
+                <div class="preview-label">Generated Asset</div>
+                <img src="${url}" style="width: 100%; height: 100%; object-fit: contain;">
+            `;
+            log(`Asset generated successfully`, 'success');
+        }
+
+        async function generateImage() {
+            const prompt = document.getElementById('prompt').value;
+            // Use dropped image data OR typed URL
+            const refImage = referenceImageData || (document.getElementById('refImage').value !== "[Image File Loaded]" ? document.getElementById('refImage').value : null);
+
+            setStatus('Generating Asset...', 'processing');
+            log(`Starting Flux generation: "${prompt}"...`);
+            if (refImage) log(`Using reference image...`);
+
+            try {
+                const response = await fetch(`${API_URL}/tools/generate_asset`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt, image_url: refImage || null })
+                });
+                const result = await response.json();
+                displayImage(result);
+                setStatus('System Online');
+            } catch (e) {
+                log(`Generation failed: ${e.message}`, 'error');
+                setStatus('Error', 'error');
+            }
+        }
+
+        async function inpaintVideo() {
+            const path = document.getElementById('videoPath').value;
+            setStatus('Inpainting Scene...', 'processing');
+            log(`Starting ProPainter inpainting on ${path}...`);
+
+            try {
+                const response = await fetch(`${API_URL}/tools/inpaint_video`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ video_path: path, mask_data: {} })
+                });
+                const result = await response.json();
+                if (result.success) {
+                    log('Inpainting completed successfully', 'success');
+                } else {
+                    throw new Error(result.error);
+                }
+                setStatus('System Online');
+            } catch (e) {
+                log(`Inpainting failed: ${e.message}`, 'error');
+                setStatus('Error', 'error');
+            }
+        }
+
+        async function runFullPipeline() {
+            const path = document.getElementById('videoPath').value;
+            const prompt = document.getElementById('prompt').value;
+            const refImage = referenceImageData || (document.getElementById('refImage').value !== "[Image File Loaded]" ? document.getElementById('refImage').value : null);
+
+            setStatus('Executing Pipeline...', 'processing');
+            log('Initiating full V.E.R.A pipeline sequence...');
+            if (refImage) log(`Using reference image...`);
+            log('Step 1: Scene Analysis & Segmentation');
+
+            try {
+                const response = await fetch(`${API_URL}/tools/run_full_pipeline`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        video_path: path,
+                        prompt: prompt,
+                        click_x: 500,
+                        click_y: 500,
+                        project_id: 1,
+                        image_url: refImage || null
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.status === 'success') {
+                    log('Pipeline execution successful', 'success');
+                    displayImage(result.asset_url);
+                    if (result.video_url) {
+                        const container = document.getElementById('videoPreview');
+                        container.innerHTML = `
+                            <div class="preview-label">Final Output</div>
+                            <video src="${result.video_url}" controls autoplay style="width: 100%; height: 100%; object-fit: contain;"></video>
+                        `;
+                        log(`Final video rendered: ${result.video_url}`, 'success');
+                    }
+                } else {
+                    throw new Error('Pipeline reported failure');
+                }
+                setStatus('System Online');
+            } catch (e) {
+                log(`Pipeline execution failed: ${e.message}`, 'error');
+                setStatus('Error', 'error');
+            }
+        }
+    </script>
+</body>
+
+</html>

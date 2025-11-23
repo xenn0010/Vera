@@ -1,0 +1,30 @@
+.main-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr 300px;
+    /* Sidebar, Preview, Properties/Chat */
+    grid-template-rows: 60px 1fr 250px;
+    /* Header, Main, Timeline */
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    height: 100vh;
+    width: 100vw;
+    background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, var(--bg-dark) 100%);
+}
+
+/* Glass Panel Utility */
+.glass-panel {
+    background: var(--bg-panel);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--glass-shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.3s ease;
+}
+
+.glass-panel:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+}

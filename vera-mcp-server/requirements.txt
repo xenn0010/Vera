@@ -1,0 +1,8 @@
+mcp
+torch
+numpy
+opencv-python
+fastapi
+uvicorn
+requests
+fal-client

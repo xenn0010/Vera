@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V.E.R.A - Investor Deck</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        :root {
+            --bg-dark: #050505;
+            --text-light: #ffffff;
+            --accent: #3b82f6;
+            /* Tech Blue */
+            --accent-glow: rgba(59, 130, 246, 0.3);
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .slides-container {
+            height: 100vh;
+            width: 100vw;
+            overflow-y: scroll;
+            scroll-snap-type: y mandatory;
+        }
+
+        .slide {
+            height: 100vh;
+            width: 100vw;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 4rem;
+        }
+
+        .slide-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+            opacity: 0.2;
+            filter: grayscale(100%) contrast(120%);
+        }
+
+        .tag {
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            background: rgba(59, 130, 246, 0.1);
+            padding: 8px 16px;
+            border-radius: 4px;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            opacity: 0;
+            animation: fadeUp 0.8s forwards;
+        }
+
+        h1 {
+            font-size: 5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            margin-bottom: 1rem;
+            opacity: 0;
+            animation: fadeUp 0.8s forwards 0.2s;
+        }
+
+        h2 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: -1px;
+            margin-bottom: 2rem;
+            opacity: 0;
+            animation: fadeUp 0.8s forwards 0.2s;
+        }
+
+        p {
+            font-size: 1.5rem;
+            max-width: 900px;
+            line-height: 1.5;
+            color: #a1a1aa;
+            opacity: 0;
+            animation: fadeUp 0.8s forwards 0.4s;
+        }
+
+        .highlight {
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .metric-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+            width: 100%;
+            max-width: 1200px;
+            opacity: 0;
+            animation: fadeUp 0.8s forwards 0.6s;
+        }
+
+        .metric-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: left;
+        }
+
+        .metric-val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-lbl {
+            font-size: 1rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .tech-stack {
+            display: flex;
+            gap: 2rem;
+            margin-top: 3rem;
+            opacity: 0;
+            animation: fadeUp 0.8s forwards 0.8s;
+        }
+
+        .tech-item {
+            background: #111;
+            border: 1px solid #333;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .grid-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="slides-container">
+
+        <!-- Slide 1: Title -->
+        <section class="slide">
+            <div class="grid-overlay"></div>
+            <div class="tag">Seed Round</div>
+            <h1>V.E.R.A.</h1>
+            <p>Programmatic In-Video Advertising Engine</p>
+            <div class="tech-stack">
+                <div class="tech-item">Generative AI</div>
+                <div class="tech-item">Computer Vision</div>
+                <div class="tech-item">AdTech</div>
+            </div>
+        </section>
+
+        <!-- Slide 2: The Problem -->
+        <section class="slide">
+            <div class="tag"
+                style="color: #ef4444; border-color: rgba(239, 68, 68, 0.2); background: rgba(239, 68, 68, 0.1);">The
+                Problem</div>
+            <h2>Ad-Blindness is Killing ROI</h2>
+            <p>Traditional pre-roll ads are skipped, blocked, or ignored.</p>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-val" style="color: #ef4444;">0.05%</div>
+                    <div class="metric-lbl">Average Display CTR</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-val" style="color: #ef4444;">$20B</div>
+                    <div class="metric-lbl">Lost to Ad Blockers</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-val" style="color: #ef4444;">65%</div>
+                    <div class="metric-lbl">Users Skip Video Ads</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: The Solution -->
+        <section class="slide">
+            <img src="/home/yab/.gemini/antigravity/brain/954156af-cdcb-4604-b76a-9fc684aa89e7/vera_classic_integration_1763926522591.png"
+                class="slide-bg" style="opacity: 0.4;">
+            <div class="tag">The Solution</div>
+            <h2>Native In-Scene Injection</h2>
+            <p>We use Generative AI to seamlessly insert products into <span class="highlight">existing video
+                    content</span> post-production.</p>
+            <p style="margin-top: 1rem;">No interruptions. No skips. Just immersion.</p>
+        </section>
+
+        <!-- Slide 4: The Technology (Moat) -->
+        <section class="slide">
+            <img src="/home/yab/.gemini/antigravity/brain/954156af-cdcb-4604-b76a-9fc684aa89e7/vera_tech_bg_1763925962824.png"
+                class="slide-bg">
+            <div class="tag">Proprietary Tech Stack</div>
+            <h2>The V.E.R.A Engine</h2>
+            <div
+                style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 3rem; text-align: left; max-width: 1000px;">
+                <div style="padding: 2rem; border-left: 2px solid var(--accent);">
+                    <h3 style="color: #fff; margin-bottom: 0.5rem;">1. Semantic Segmentation</h3>
+                    <p style="font-size: 1rem; color: #888;">SAM 3 identifies valid 3D surfaces in video (tables, walls,
+                        billboards) with pixel-perfect accuracy.</p>
+                </div>
+                <div style="padding: 2rem; border-left: 2px solid var(--accent);">
+                    <h3 style="color: #fff; margin-bottom: 0.5rem;">2. Physics-Aware Generation</h3>
+                    <p style="font-size: 1rem; color: #888;">Flux 1.1 Pro generates assets that match the scene's
+                        lighting, grain, and perspective.</p>
+                </div>
+                <div style="padding: 2rem; border-left: 2px solid var(--accent);">
+                    <h3 style="color: #fff; margin-bottom: 0.5rem;">3. Temporal Consistency</h3>
+                    <p style="font-size: 1rem; color: #888;">Our proprietary optical flow algorithm ensures the inserted
+                        object tracks perfectly across frames.</p>
+                </div>
+                <div style="padding: 2rem; border-left: 2px solid var(--accent);">
+                    <h3 style="color: #fff; margin-bottom: 0.5rem;">4. Automated Compositing</h3>
+                    <p style="font-size: 1rem; color: #888;">Zero-touch rendering pipeline. Upload video -> Get
+                        monetized asset.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Market & Traction -->
+        <section class="slide">
+            <img src="/home/yab/.gemini/antigravity/brain/954156af-cdcb-4604-b76a-9fc684aa89e7/vera_market_data_1763926340326.png"
+                class="slide-bg">
+            <div class="tag">Market Opportunity</div>
+            <h2>Explosive Growth Potential</h2>
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-val">$450B</div>
+                    <div class="metric-lbl">Total Addressable Market</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-val">14.7%</div>
+                    <div class="metric-lbl">GenAI CAGR</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-val">1000+</div>
+                    <div class="metric-lbl">Waitlist Signups</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Business Model -->
+        <section class="slide">
+            <div class="grid-overlay"></div>
+            <div class="tag">Business Model</div>
+            <h2>Scalable SaaS + CPM</h2>
+            <div style="display: flex; gap: 4rem; margin-top: 3rem;">
+                <div
+                    style="background: #111; padding: 3rem; border-radius: 16px; border: 1px solid #333; width: 300px;">
+                    <h3 style="color: var(--accent); margin-bottom: 1rem;">Platform Fee</h3>
+                    <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem;">$99<span
+                            style="font-size: 1rem; color: #666;">/mo</span></div>
+                    <p style="font-size: 0.9rem; color: #888;">For creators to access the engine and tools.</p>
+                </div>
+                <div
+                    style="background: #111; padding: 3rem; border-radius: 16px; border: 1px solid #333; width: 300px;">
+                    <h3 style="color: var(--success); margin-bottom: 1rem;">Ad Revenue</h3>
+                    <div style="font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem;">20%<span
+                            style="font-size: 1rem; color: #666;"> cut</span></div>
+                    <p style="font-size: 0.9rem; color: #888;">On every programmatic ad placement filled.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 7: The Ask -->
+        <section class="slide">
+            <div class="tag">The Ask</div>
+            <h1>Raising $5M Seed</h1>
+            <p>To scale the engineering team and secure initial studio partnerships.</p>
+            <div style="margin-top: 3rem;">
+                <a href="#"
+                    style="color: var(--text-light); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 5px;">invest@vera.ai</a>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+
+</html>
